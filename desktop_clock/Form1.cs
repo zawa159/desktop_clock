@@ -9,11 +9,31 @@ using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Runtime.InteropServices;
 
 namespace desktop_clock
 {
     public partial class Form1 : Form
     {
+        private const int WS_EX_TOOLWINDOW = 0x00000080;
+        private const int WS_EX_APPWINDOW = 0x00040000;
+
+        protected override CreateParams CreateParams
+        {
+            get
+            {
+                CreateParams cp = base.CreateParams;
+
+                // Alt+Tabに出す原因を削除
+                cp.ExStyle &= ~WS_EX_APPWINDOW;
+
+                // Alt+Tabに出さないスタイルを追加
+                cp.ExStyle |= WS_EX_TOOLWINDOW;
+
+                return cp;
+            }
+        }
+
         //タイマー、現在時刻
         private Timer timer;
         private int interval = 1000; // タイマーの間隔を1000ミリ秒（1秒）に設定
@@ -45,6 +65,8 @@ namespace desktop_clock
 
             //常に手前に表示
             this.TopMost = !this.TopMost;
+            this.ShowInTaskbar = false;
+            this.FormBorderStyle = FormBorderStyle.None;
         }
 
         private void Form1_Load(object sender, EventArgs e)
