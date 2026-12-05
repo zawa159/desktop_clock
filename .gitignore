@@ -1,1 +1,18 @@
-/.vs
+# Visual Studio and build outputs
+.vs/
+bin/
+obj/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Local artifacts and credentials
+*.zip
+*.tmp
+*.log
+*.local
+.env
+.env.*
+!.env.example
+/.local/
